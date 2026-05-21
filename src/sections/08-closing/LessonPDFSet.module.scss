@@ -1,0 +1,108 @@
+.section { @include flex-col; gap: $space-3; margin-top: $space-5; }
+
+.eyebrow { @include eyebrow; }
+.title   { @include headline-section; font-weight: $weight-light; }
+
+.note {
+  @include body-paragraph;
+  font-size: $text-sm;
+
+  strong { font-weight: $weight-medium; color: $ink; }
+}
+
+.grid {
+  list-style: none;
+  margin: $space-3 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: $space-3;
+
+  @media (max-width: $bp-md) { grid-template-columns: 1fr; }
+}
+
+.card {
+  @include flex-col;
+  gap: $space-2;
+  padding: $space-4 $space-5;
+  background: $bg-surface;
+  border-radius: $radius-md;
+  box-shadow: 0 1px 0 rgba(16, 35, 39, 0.04), 0 0 0 1px $line;
+}
+
+.cardTitle {
+  font-family: $font-display;
+  font-size: $text-md;
+  font-weight: $weight-medium;
+  color: $ink;
+}
+
+.cardMeta {
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $ink-soft;
+  letter-spacing: 0.04em;
+}
+
+.btn {
+  @include btn-secondary;
+  align-self: start;
+  margin-top: $space-2;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  border-radius: $radius-pill;
+
+  svg { font-size: 14px; }
+}
+
+// ── PRINT PAGE ─────────────────────────────────────────────────
+.printPage {
+  font-family: $font-body;
+  color: $ink;
+  padding: 16mm 14mm;
+  background: white;
+}
+
+.printHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+  margin-bottom: 18pt;
+  padding-bottom: 10pt;
+  border-bottom: 1pt solid #1B7A89;
+}
+
+.printTag {
+  font-family: $font-mono;
+  font-size: 9pt;
+  color: $accent;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.printTitle {
+  font-family: $font-display;
+  font-size: 22pt;
+  font-weight: 400;
+  color: $ink;
+  line-height: 1.2;
+}
+
+.printMeta {
+  font-family: $font-mono;
+  font-size: 9pt;
+  color: $ink-soft;
+  letter-spacing: 0.04em;
+}
+
+.printFooter {
+  margin-top: 24pt;
+  padding-top: 8pt;
+  border-top: 0.5pt solid #D8E0E3;
+  font-family: $font-mono;
+  font-size: 8pt;
+  color: $ink-faint;
+  letter-spacing: 0.04em;
+  text-align: center;
+}

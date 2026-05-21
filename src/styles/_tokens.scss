@@ -1,0 +1,124 @@
+// ═══════════════════════════════════════════════════════════════════
+// M08 · Zonal Design Tokens
+// Calm, educational, grounded. Teal primary carries the UI; the four
+// zone colors (blue/green/yellow/red) appear ONLY where conceptually
+// needed — §3 (zone deep-dive), §6 (demos), §7/§8 (poster preview).
+// Adult, not playground. Muted, not bright.
+// ═══════════════════════════════════════════════════════════════════
+
+// ── PALETTE ────────────────────────────────────────────────────
+$bg-canvas:        #F8FAFB;
+$bg-surface:       #FFFFFF;
+$bg-subtle:        #EDF2F4;
+$bg-deep:          #0F2B30;
+
+$ink:              #102327;
+$ink-mid:          #3D5057;
+$ink-soft:         #647077;
+$ink-faint:        #9AA3A8;
+
+$line:             #D8E0E3;
+$line-soft:        rgba(16, 35, 39, 0.06);
+$line-strong:      rgba(16, 35, 39, 0.16);
+
+$accent:           #1B7A89;
+$accent-deep:      #105862;
+$accent-soft:      rgba(27, 122, 137, 0.10);
+$accent-faint:     rgba(27, 122, 137, 0.04);
+
+$success:          #4A8F3F;
+$success-soft:     rgba(74, 143, 63, 0.08);
+
+// ── ZONE COLORS ────────────────────────────────────────────────
+// Muted, grounded — for adult educators using the framework in
+// classrooms K-12. NOT the playground-bright variants.
+$zone-blue:         #5B8AB5;
+$zone-blue-soft:    #DCE7F0;
+$zone-blue-faint:   #EFF4F8;
+
+$zone-green:        #6BA670;
+$zone-green-soft:   #DEEEDE;
+$zone-green-faint:  #EFF6EF;
+
+$zone-yellow:       #C99B2C;
+$zone-yellow-soft:  #F1E5C7;
+$zone-yellow-faint: #FAF5E8;
+
+$zone-red:          #BD5750;
+$zone-red-soft:     #F0D9D7;
+$zone-red-faint:    #F8EBEA;
+
+// ── TYPOGRAPHY ─────────────────────────────────────────────────
+// Heebo throughout — educational/functional. No serif.
+$font-display:     'Heebo', system-ui, sans-serif;
+$font-body:        'Heebo', system-ui, sans-serif;
+$font-mono:        'IBM Plex Mono', ui-monospace, monospace;
+
+$weight-light:     300;
+$weight-regular:   400;
+$weight-medium:    500;
+
+$text-xs:          12px;
+$text-sm:          14px;
+$text-base:        15px;
+$text-md:          17px;
+$text-lg:          20px;
+$text-xl:          26px;
+$text-2xl:         32px;
+$text-3xl:         42px;
+$text-4xl:         56px;
+
+$leading-tight:    1.15;
+$leading-body:     1.6;
+$leading-loose:    1.75;
+
+// ── SPACING ────────────────────────────────────────────────────
+$space-0:          0;
+$space-1:          4px;
+$space-2:          8px;
+$space-3:          12px;
+$space-4:          16px;
+$space-5:          24px;
+$space-6:          32px;
+$space-7:          48px;
+$space-8:          64px;
+$space-9:          96px;
+$space-10:         128px;
+
+// ── SHAPES ─────────────────────────────────────────────────────
+// Dialogue feel — bigger radii. Cards round to 16px like message bubbles.
+$radius-sm:        6px;
+$radius-md:        10px;
+$radius-lg:        14px;
+$radius-xl:        18px;
+$radius-pill:      999px;
+
+// ── BORDERS ────────────────────────────────────────────────────
+// Solid soft hairlines. Surfaces do the heavy lifting via rose tints.
+$border-hair:      1px solid $line;
+$border-subtle:    1px solid $line-soft;
+
+// ── SHADOWS ────────────────────────────────────────────────────
+$shadow-none:      none;
+$shadow-hairline:  0 1px 0 rgba(42, 26, 31, 0.04);
+$shadow-card:      0 1px 3px rgba(196, 75, 106, 0.06);
+
+// ── MOTION ─────────────────────────────────────────────────────
+$dur-fast:         0.15s;
+$dur-base:         0.25s;
+$dur-slow:         0.45s;
+
+$ease-out:         cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out:      cubic-bezier(0.65, 0, 0.35, 1);
+
+// ── BREAKPOINTS ────────────────────────────────────────────────
+$bp-sm:            480px;
+$bp-md:            768px;
+$bp-lg:            1024px;
+$bp-xl:            1280px;
+
+// ── LAYOUT WIDTHS ──────────────────────────────────────────────
+// Narrow editorial column. Workshop book reads narrow.
+$content-narrow:   620px;
+$content-base:     720px;
+$content-wide:     880px;

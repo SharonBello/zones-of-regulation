@@ -1,0 +1,109 @@
+.section { @include flex-col; gap: $space-4; }
+
+.head { @include flex-col; gap: $space-2; }
+
+.eyebrow { @include eyebrow; }
+.title   { @include headline-subsection; }
+
+.empty {
+  @include body-paragraph;
+  font-style: italic;
+  color: $ink-soft;
+  padding: $space-4 $space-5;
+  background: $bg-subtle;
+  border-radius: $radius-md;
+}
+
+// ── DISTRIBUTION BARS ──────────────────────────────────────────
+.dist {
+  @include flex-col;
+  gap: $space-3;
+  padding: $space-5;
+  background: $bg-surface;
+  border-radius: $radius-md;
+  border: $border-hair;
+}
+
+.distRow {
+  display: grid;
+  grid-template-columns: 100px 1fr 80px;
+  gap: $space-3;
+  align-items: center;
+}
+
+.distLabel {
+  font-family: $font-body;
+  font-size: $text-sm;
+  color: $ink-mid;
+}
+
+.barTrack {
+  height: 12px;
+  background: $bg-subtle;
+  border-radius: $radius-pill;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  transition: width $dur-base $ease-out;
+  border-radius: $radius-pill;
+  min-width: 4px;
+}
+
+.barFill--blue   { background: $zone-blue; }
+.barFill--green  { background: $zone-green; }
+.barFill--yellow { background: $zone-yellow; }
+.barFill--red    { background: $zone-red; }
+
+.distCount {
+  font-family: $font-mono;
+  font-size: $text-sm;
+  color: $ink;
+  text-align: end;
+}
+
+// ── NOTICED FIELD ──────────────────────────────────────────────
+.noticedField { @include flex-col; gap: $space-2; }
+
+.noticedLabel { @include eyebrow; color: $accent; }
+
+.noticedTextarea {
+  @include field-base;
+  border-radius: $radius-md;
+  resize: vertical;
+  min-height: 90px;
+  line-height: $leading-loose;
+}
+
+// ── TAKEAWAY ───────────────────────────────────────────────────
+.takeaway {
+  @include flex-col;
+  gap: $space-2;
+  padding: $space-5;
+  background: $accent-faint;
+  border-radius: $radius-md;
+  border-inline-start: 2px solid $accent;
+
+  p {
+    @include body-paragraph;
+    color: $ink;
+    margin: 0;
+
+    strong { color: $accent-deep; font-weight: $weight-medium; }
+  }
+
+  ul {
+    margin: 0;
+    padding-inline-start: $space-5;
+    @include flex-col;
+    gap: $space-2;
+
+    li {
+      @include body-paragraph;
+      font-size: $text-sm;
+
+      em { font-style: italic; color: $ink; }
+    }
+  }
+}

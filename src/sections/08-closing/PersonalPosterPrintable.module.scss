@@ -1,0 +1,170 @@
+.section {
+  @include flex-col;
+  gap: $space-3;
+  margin-top: $space-5;
+  padding: $space-6;
+  background: $accent-soft;
+  border-radius: $radius-md;
+}
+
+.eyebrow { @include eyebrow; color: $accent-deep; }
+.title   { @include headline-section; font-weight: $weight-light; }
+
+.note {
+  @include body-paragraph;
+  font-size: $text-sm;
+
+  strong { font-weight: $weight-medium; color: $accent-deep; }
+}
+
+.btn {
+  @include btn-primary;
+  align-self: start;
+  margin-top: $space-3;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+
+  svg { font-size: 16px; }
+}
+
+// ── PRINT PAGE (A4 LANDSCAPE) ──────────────────────────────────
+.printPage {
+  position: relative;
+  background: white;
+  width: 297mm;
+  min-height: 210mm;
+  padding: 10mm 8mm;
+  font-family: $font-body;
+  color: $ink;
+}
+
+.printHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2pt;
+  margin-bottom: 8pt;
+  padding-bottom: 6pt;
+  border-bottom: 0.75pt solid #1B7A89;
+}
+
+.printTag {
+  font-family: $font-mono;
+  font-size: 9pt;
+  color: $accent;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.printTitle {
+  font-family: $font-display;
+  font-size: 22pt;
+  font-weight: 500;
+  color: $ink;
+  line-height: 1.1;
+}
+
+.printClass {
+  font-family: $font-mono;
+  font-size: 9pt;
+  color: $ink-soft;
+  letter-spacing: 0.04em;
+}
+
+// ── 4-ZONE GRID ────────────────────────────────────────────────
+.zoneGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4mm;
+  margin-bottom: 6pt;
+}
+
+.zoneCol {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 3mm;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.4pt #C8D2D7;
+  min-height: 160mm;
+}
+
+.zoneBand {
+  height: 18mm;
+  width: 100%;
+}
+
+.zoneBody {
+  padding: 8pt 10pt;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+}
+
+.zoneName {
+  font-family: $font-display;
+  font-size: 16pt;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.zoneShort {
+  font-family: $font-body;
+  font-size: 9pt;
+  color: $ink-mid;
+  font-style: italic;
+  margin: 0 0 6pt;
+}
+
+.subHead {
+  font-family: $font-mono;
+  font-size: 8pt;
+  font-weight: 500;
+  color: $ink-soft;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 6pt 0 2pt;
+  padding-bottom: 1pt;
+  border-bottom: 0.4pt solid #E5EBEE;
+}
+
+.signs, .tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    font-family: $font-body;
+    font-size: 9pt;
+    line-height: 1.45;
+    color: $ink;
+    padding: 2pt 0;
+    padding-inline-start: 8pt;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      inset-inline-start: 0;
+      color: $ink-faint;
+    }
+  }
+}
+
+.tools li {
+  font-weight: 500;
+  color: $ink;
+}
+
+.printFooter {
+  font-family: $font-mono;
+  font-size: 7pt;
+  color: $ink-faint;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  padding-top: 4pt;
+  border-top: 0.4pt solid #E5EBEE;
+}

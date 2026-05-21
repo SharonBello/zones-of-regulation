@@ -1,0 +1,18 @@
+.head    { @include flex-col; gap: $space-3; }
+.eyebrow { @include eyebrow; }
+.title   { @include headline-section; font-weight: $weight-light; }
+.lede    {
+  @include lede;
+  max-width: $content-narrow;
+
+  em { @include accent-underline; font-style: normal; }
+}
+
+.warn {
+  @include body-paragraph;
+  padding: $space-4 $space-5;
+  background: $accent-faint;
+  color: $accent-deep;
+  border-radius: $radius-md;
+  border-inline-start: 2px solid $accent;
+}

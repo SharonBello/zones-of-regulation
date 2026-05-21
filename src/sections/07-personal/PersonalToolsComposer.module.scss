@@ -1,0 +1,138 @@
+.section {
+  @include flex-col;
+  gap: $space-4;
+  padding: $space-5;
+  background: $bg-surface;
+  border-radius: $radius-md;
+  box-shadow: 0 1px 0 rgba(16, 35, 39, 0.04), 0 0 0 1px $line;
+  margin-top: $space-5;
+}
+
+.head { @include flex-col; gap: $space-2; }
+
+.eyebrow { @include eyebrow; }
+.title   { @include headline-subsection; }
+
+.hint {
+  @include body-paragraph;
+  font-size: $text-sm;
+
+  strong { font-weight: $weight-medium; color: $accent; }
+}
+
+// ── ZONE TABS ──────────────────────────────────────────────────
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-2;
+
+  @media (max-width: $bp-md) { grid-template-columns: repeat(2, 1fr); }
+}
+
+.tab {
+  @include focus-ring;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  background: $bg-canvas;
+  border: 1px solid $line;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  color: $ink-mid;
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: $weight-regular;
+  text-align: start;
+  transition: all $dur-fast $ease-out;
+
+  &:hover:not(.tabActive) {
+    background: $bg-surface;
+    color: $ink;
+    border-color: $ink-faint;
+  }
+}
+
+.tabSwatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.tab--blue   .tabSwatch { background: $zone-blue; }
+.tab--green  .tabSwatch { background: $zone-green; }
+.tab--yellow .tabSwatch { background: $zone-yellow; }
+.tab--red    .tabSwatch { background: $zone-red; }
+
+.tabActive {
+  color: $ink !important;
+  font-weight: $weight-medium;
+  background: $bg-surface !important;
+  box-shadow: 0 1px 3px rgba(16, 35, 39, 0.08);
+}
+
+.tab--blue.tabActive   { border-color: $zone-blue !important; }
+.tab--green.tabActive  { border-color: $zone-green !important; }
+.tab--yellow.tabActive { border-color: $zone-yellow !important; }
+.tab--red.tabActive    { border-color: $zone-red !important; }
+
+// ── TOOL CARD GRID ─────────────────────────────────────────────
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-3;
+
+  @media (max-width: $bp-md) { grid-template-columns: 1fr; }
+}
+
+.toolCard {
+  @include flex-col;
+  gap: $space-2;
+  padding: $space-4;
+  background: $bg-canvas;
+  border-radius: $radius-sm;
+  border-inline-start: 3px solid $accent;
+  position: relative;
+}
+
+.toolCard--blue   { border-inline-start-color: $zone-blue;   background: $zone-blue-faint; }
+.toolCard--green  { border-inline-start-color: $zone-green;  background: $zone-green-faint; }
+.toolCard--yellow { border-inline-start-color: $zone-yellow; background: $zone-yellow-faint; }
+.toolCard--red    { border-inline-start-color: $zone-red;    background: $zone-red-faint; }
+
+.toolNum {
+  position: absolute;
+  top: $space-2;
+  inset-inline-end: $space-3;
+  font-family: $font-mono;
+  font-size: 10px;
+  color: $ink-faint;
+  letter-spacing: 0.04em;
+}
+
+.toolName {
+  @include field-base;
+  font-size: $text-base;
+  font-weight: $weight-medium;
+  background: white;
+  padding: 8px 12px;
+}
+
+.toolHow {
+  @include field-base;
+  resize: vertical;
+  font-size: $text-sm;
+  line-height: $leading-loose;
+  background: white;
+  padding: 8px 12px;
+  min-height: 60px;
+}
+
+.toolMeta {
+  font-family: $font-mono;
+  font-size: 10px;
+  color: $ink-faint;
+  letter-spacing: 0.04em;
+  margin-top: $space-1;
+}

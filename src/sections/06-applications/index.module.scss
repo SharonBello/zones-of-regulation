@@ -1,0 +1,61 @@
+.tabBar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-2;
+  padding: $space-2;
+  background: $bg-subtle;
+  border-radius: $radius-md;
+
+  @media (max-width: $bp-md) { grid-template-columns: 1fr; gap: $space-1; }
+}
+
+.tab {
+  @include focus-ring;
+  display: flex;
+  align-items: baseline;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  background: transparent;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  color: $ink-mid;
+  font-family: $font-body;
+  font-size: $text-sm;
+  text-align: start;
+  transition: all $dur-fast $ease-out;
+
+  &:hover:not(.tabActive) {
+    background: rgba(255, 255, 255, 0.6);
+    color: $ink;
+  }
+}
+
+.tabNum {
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $ink-faint;
+  letter-spacing: 0.04em;
+}
+
+.tabName {
+  font-weight: $weight-regular;
+}
+
+.tabActive {
+  background: $bg-surface !important;
+  color: $ink !important;
+  box-shadow: 0 1px 3px rgba(16, 35, 39, 0.08);
+
+  .tabNum { color: $accent; }
+  .tabName { font-weight: $weight-medium; }
+}
+
+.demoBody {
+  animation: fadeIn 0.18s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

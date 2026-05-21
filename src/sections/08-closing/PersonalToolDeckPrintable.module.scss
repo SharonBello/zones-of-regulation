@@ -1,0 +1,175 @@
+.section {
+  @include flex-col;
+  gap: $space-3;
+  margin-top: $space-5;
+  padding: $space-6;
+  background: $bg-subtle;
+  border-radius: $radius-md;
+}
+
+.eyebrow { @include eyebrow; }
+.title   { @include headline-section; font-weight: $weight-light; }
+
+.note {
+  @include body-paragraph;
+  font-size: $text-sm;
+
+  strong { font-weight: $weight-medium; color: $ink; }
+}
+
+.btn {
+  @include btn-primary;
+  align-self: start;
+  margin-top: $space-3;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+
+  svg { font-size: 16px; }
+}
+
+// ── DECK PAGES ─────────────────────────────────────────────────
+.deck { font-family: $font-body; color: $ink; background: white; }
+
+.page { padding: 18mm 16mm; background: white; min-height: 100vh; }
+
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+  padding-bottom: 8pt;
+  border-bottom: 1.5pt solid #1B7A89;
+  margin-bottom: 14pt;
+}
+
+.pageTag {
+  font-family: $font-mono;
+  font-size: 9pt;
+  color: $accent;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+}
+
+.swatch {
+  width: 22pt;
+  height: 22pt;
+  border-radius: 4pt;
+}
+
+.pageTitle {
+  font-family: $font-display;
+  font-size: 28pt;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.pageShort {
+  font-family: $font-body;
+  font-size: 10pt;
+  color: $ink-mid;
+  font-style: italic;
+  margin: 0;
+}
+
+.pageClass {
+  font-family: $font-mono;
+  font-size: 9pt;
+  color: $ink-soft;
+  letter-spacing: 0.04em;
+}
+
+.signsBlock, .toolsBlock {
+  margin-bottom: 14pt;
+}
+
+.signsHead, .toolsHead {
+  font-family: $font-mono;
+  font-size: 10pt;
+  font-weight: 500;
+  color: $accent;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6pt;
+}
+
+.signsBlock ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4pt 12pt;
+
+  li {
+    font-family: $font-body;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: $ink;
+    padding-inline-start: 10pt;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      inset-inline-start: 0;
+      color: $ink-faint;
+    }
+  }
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6pt;
+}
+
+.toolCard {
+  position: relative;
+  padding: 10pt 12pt 10pt 14pt;
+  background: $bg-subtle;
+  border-radius: 4pt;
+  border-inline-start: 3pt solid $accent;
+}
+
+.toolNum {
+  position: absolute;
+  top: 6pt;
+  inset-inline-end: 8pt;
+  font-family: $font-mono;
+  font-size: 8pt;
+  color: $ink-faint;
+}
+
+.toolName {
+  font-family: $font-display;
+  font-size: 12pt;
+  font-weight: 500;
+  color: $ink;
+  line-height: 1.2;
+  margin-bottom: 4pt;
+}
+
+.toolHow {
+  font-family: $font-body;
+  font-size: 9pt;
+  line-height: 1.5;
+  color: $ink;
+  margin: 0;
+}
+
+.pageFooter {
+  margin-top: 14pt;
+  padding-top: 6pt;
+  border-top: 0.5pt solid #D8E0E3;
+  font-family: $font-mono;
+  font-size: 8pt;
+  color: $ink-faint;
+  letter-spacing: 0.06em;
+  text-align: center;
+}

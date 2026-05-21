@@ -1,0 +1,208 @@
+.section {
+  @include flex-col;
+  gap: $space-4;
+  padding: $space-6;
+  background: $bg-surface;
+  border-radius: $radius-lg;
+  border: $border-hair;
+}
+
+.head { @include flex-col; gap: $space-2; }
+
+.eyebrow { @include eyebrow; }
+
+.title { @include headline-subsection; }
+
+.hint {
+  @include body-paragraph;
+  font-size: $text-sm;
+
+  strong { color: $accent; font-weight: $weight-medium; }
+}
+
+// ── SPLIT: composer | preview ──────────────────────────────────
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-5;
+
+  @media (max-width: $bp-md) { grid-template-columns: 1fr; }
+}
+
+.composer {
+  @include flex-col;
+  gap: $space-4;
+}
+
+.zoneBlock {
+  @include flex-col;
+  gap: $space-2;
+  padding: $space-4;
+  background: $bg-canvas;
+  border-radius: $radius-md;
+  border-inline-start: 4px solid;
+}
+
+.zone--blue   { border-inline-start-color: $zone-blue; }
+.zone--green  { border-inline-start-color: $zone-green; }
+.zone--yellow { border-inline-start-color: $zone-yellow; }
+.zone--red    { border-inline-start-color: $zone-red; }
+
+.zoneHead {
+  display: flex;
+  align-items: baseline;
+  gap: $space-2;
+  margin-bottom: $space-2;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  align-self: center;
+
+  .zone--blue   & { background: $zone-blue; }
+  .zone--green  & { background: $zone-green; }
+  .zone--yellow & { background: $zone-yellow; }
+  .zone--red    & { background: $zone-red; }
+}
+
+.zoneName {
+  font-family: $font-display;
+  font-size: $text-md;
+  font-weight: $weight-medium;
+  color: $ink;
+}
+
+.zoneShort {
+  font-family: $font-body;
+  font-size: $text-xs;
+  color: $ink-soft;
+}
+
+.field { @include flex-col; gap: $space-1; margin-bottom: $space-1; }
+
+.fieldLabel {
+  @include eyebrow;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 10px;
+  color: $ink-mid;
+}
+
+.input {
+  @include field-base;
+  padding: 6px 10px;
+  border-radius: $radius-sm;
+  font-size: $text-sm;
+}
+
+// ── PREVIEW ────────────────────────────────────────────────────
+.preview {
+  @include flex-col;
+  gap: $space-2;
+  position: sticky;
+  top: $space-7;
+  align-self: start;
+}
+
+.previewLabel { @include eyebrow; color: $accent; }
+
+.poster {
+  @include flex-col;
+  gap: $space-2;
+  padding: $space-4;
+  background: white;
+  border-radius: $radius-md;
+  box-shadow: 0 2px 12px rgba(16, 35, 39, 0.08);
+}
+
+.posterHead {
+  padding-bottom: $space-2;
+  border-bottom: 2px solid $accent;
+}
+
+.posterTitle {
+  font-family: $font-display;
+  font-size: $text-md;
+  font-weight: $weight-medium;
+  color: $ink;
+  text-align: center;
+}
+
+.posterGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+}
+
+.posterZone {
+  @include flex-col;
+  gap: 4px;
+  padding: $space-2;
+  border-radius: $radius-sm;
+  border-top: 4px solid;
+}
+
+.posterZone--blue   { border-top-color: $zone-blue;   background: $zone-blue-faint; }
+.posterZone--green  { border-top-color: $zone-green;  background: $zone-green-faint; }
+.posterZone--yellow { border-top-color: $zone-yellow; background: $zone-yellow-faint; }
+.posterZone--red    { border-top-color: $zone-red;    background: $zone-red-faint; }
+
+.posterZoneName {
+  font-family: $font-display;
+  font-size: $text-xs;
+  font-weight: $weight-medium;
+  color: $ink;
+}
+
+.posterZoneShort {
+  font-family: $font-body;
+  font-size: 10px;
+  color: $ink-soft;
+}
+
+.posterList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include flex-col;
+  gap: 1px;
+
+  li {
+    font-family: $font-body;
+    font-size: 10px;
+    color: $ink;
+    line-height: 1.35;
+    padding-inline-start: 8px;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      inset-inline-start: 0;
+      color: $ink-soft;
+    }
+  }
+}
+
+.posterListTools {
+  border-top: $border-subtle;
+  padding-top: 3px;
+  margin-top: 3px;
+
+  li {
+    font-style: italic;
+    color: $ink-mid;
+  }
+}
+
+.posterFooter {
+  font-family: $font-mono;
+  font-size: 7px;
+  color: $ink-faint;
+  text-align: center;
+  letter-spacing: 0.04em;
+  padding-top: $space-2;
+  border-top: $border-subtle;
+}

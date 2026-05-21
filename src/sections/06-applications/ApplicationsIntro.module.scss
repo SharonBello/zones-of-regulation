@@ -1,0 +1,5 @@
+.section { @include flex-col; gap: $space-3; }
+
+.eyebrow { @include eyebrow; }
+.title   { @include headline-section; font-weight: $weight-light; }
+.lede    { @include lede; max-width: $content-narrow; }

@@ -1,0 +1,91 @@
+.section {
+  @include flex-col;
+  gap: $space-4;
+  padding: $space-6;
+  background: $bg-surface;
+  border-radius: $radius-md;
+  border: $border-hair;
+}
+
+.head { @include flex-col; gap: $space-2; }
+
+.eyebrow { @include eyebrow; }
+
+.title {
+  @include headline-subsection;
+
+  em { @include accent-underline; font-style: normal; }
+}
+
+.hint {
+  @include body-paragraph;
+  font-size: $text-sm;
+
+  strong { color: $ink; font-weight: $weight-medium; }
+}
+
+// ── ZONE BUTTON GRID ───────────────────────────────────────────
+.zones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-3;
+
+  @media (max-width: $bp-sm) { grid-template-columns: 1fr 1fr; }
+}
+
+.zoneBtn {
+  @include focus-ring;
+  @include flex-col;
+  gap: $space-1;
+  align-items: start;
+  padding: $space-4 $space-4;
+  background: $bg-surface;
+  border: 2px solid transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  text-align: start;
+  transition: all $dur-fast $ease-out;
+
+  &:hover { transform: translateY(-1px); }
+}
+
+.zoneName {
+  font-family: $font-display;
+  font-size: $text-md;
+  font-weight: $weight-medium;
+  color: $ink;
+}
+
+.zoneShort {
+  font-family: $font-body;
+  font-size: $text-xs;
+  color: $ink-soft;
+}
+
+.zoneBtn--blue   { background: $zone-blue-faint;   border-color: $zone-blue-soft; }
+.zoneBtn--green  { background: $zone-green-faint;  border-color: $zone-green-soft; }
+.zoneBtn--yellow { background: $zone-yellow-faint; border-color: $zone-yellow-soft; }
+.zoneBtn--red    { background: $zone-red-faint;    border-color: $zone-red-soft; }
+
+.zoneBtnActive {
+  &.zoneBtn--blue   { background: $zone-blue-soft;   border-color: $zone-blue; }
+  &.zoneBtn--green  { background: $zone-green-soft;  border-color: $zone-green; }
+  &.zoneBtn--yellow { background: $zone-yellow-soft; border-color: $zone-yellow; }
+  &.zoneBtn--red    { background: $zone-red-soft;    border-color: $zone-red; }
+}
+
+// ── WHY FIELD ──────────────────────────────────────────────────
+.whyField { @include flex-col; gap: $space-2; }
+
+.whyLabel {
+  @include eyebrow;
+  color: $accent;
+}
+
+.whyTextarea {
+  @include field-base;
+  border-radius: $radius-md;
+  resize: vertical;
+  min-height: 90px;
+  line-height: $leading-loose;
+}
